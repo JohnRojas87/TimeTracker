@@ -35,7 +35,7 @@
 
       <div class="main-content grid">
         <div class="left-column">
-          <div class="card punch-container" style="margin-bottom: 1.5rem;">
+          <div class="card punch-container">
             <h2>Live Punch Clock</h2>
             <div class="form-group">
               <label for="punch-description">What are you working on?</label>
@@ -46,8 +46,12 @@
           </div>
 
           <div class="card form-container">
-            <h2>Manual Entry</h2>
-            <form id="entry-form">
+            <h2 id="manual-entry-header" style="cursor: pointer; display: flex; justify-content: space-between; align-items: center; user-select: none; margin-bottom: 0; padding-bottom: 0; border: none;">
+              Manual Entry
+              <svg id="manual-entry-icon" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" style="transition: transform 0.3s; transform: rotate(-90deg);"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </h2>
+            <div id="manual-entry-content" class="collapsible-content collapsed" style="margin-top: 1.25rem;">
+              <form id="entry-form">
             <div class="form-group">
               <label for="date">Date</label>
               <input type="date" id="date" required />
@@ -71,10 +75,11 @@
               <input type="text" id="description" placeholder="What did you work on?" required />
             </div>
             <button type="submit" class="btn-primary">Add Entry</button>
-          </form>
-        </div>
+            </form>
+            </div>
+          </div>
 
-          <div class="card form-container" style="margin-top: 1.5rem;">
+          <div class="card form-container">
             <h2>Tax Settings</h2>
             <div class="form-row">
               <div class="form-group">

@@ -247,6 +247,22 @@ form.addEventListener('submit', async (e) => {
   endTimeInput.value = '';
 });
 
+// Collapsible Manual Entry
+const manualEntryHeader = document.getElementById('manual-entry-header');
+const manualEntryContent = document.getElementById('manual-entry-content');
+const manualEntryIcon = document.getElementById('manual-entry-icon');
+
+if (manualEntryHeader && manualEntryContent && manualEntryIcon) {
+  manualEntryHeader.addEventListener('click', () => {
+    manualEntryContent.classList.toggle('collapsed');
+    if (manualEntryContent.classList.contains('collapsed')) {
+      manualEntryIcon.style.transform = 'rotate(-90deg)';
+    } else {
+      manualEntryIcon.style.transform = 'rotate(0deg)';
+    }
+  });
+}
+
 // Initial Render via Firebase
 const initFirebase = () => {
   let legacyEntries = JSON.parse(localStorage.getItem('timeTrackerEntries'));
